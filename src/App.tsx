@@ -3,10 +3,18 @@ import { Scene } from './three/Scene'
 import { DEFAULT_CONFIG, GROUPS, STEP_ORDER, VIEWS, optionOf, type Config, type StepId, type ViewId } from './config'
 
 export default function App() {
-  const [view, setView] = useState<ViewId>('overview')
+  const [view, setViewState] = useState<ViewId>('overview')
   const [cfg, setCfg] = useState<Config>(DEFAULT_CONFIG)
+  /* Besuchte Schritte — auf Mobile erscheint die Auswahl erst, wenn alle durch sind */
+  const [seen, setSeen] = useState<StepId[]>([])
   const meta = VIEWS[view]
   const stepIdx = STEP_ORDER.indexOf(view as StepId)
+  const done = STEP_ORDER.every((s) => seen.includes(s))
+
+  const setView = (v: ViewId) => {
+    setViewState(v)
+    if (v !== 'overview') setSeen((prev) => (prev.includes(v) ? prev : [...prev, v]))
+  }
 
   const set = (v: StepId, id: string) =>
     setCfg((c) => ({ ...c, [v]: v === 'fenster' ? Number(id) : id }))
@@ -118,9 +126,9 @@ export default function App() {
           )}
         </div>
 
-        <footer className="summary">
+        <footer className={`summary ${done ? 'is-done' : ''}`}>
           {view !== 'overview' && (
-            <>
+            <div className="summary__list">
               <span className="summary__label">Ihre Auswahl</span>
               {STEP_ORDER.map((s) => (
                 <div className={`summary__row ${s === view ? 'is-current' : ''}`} key={s}>
@@ -128,7 +136,7 @@ export default function App() {
                   <span>{optionOf(s, cfg).name}</span>
                 </div>
               ))}
-            </>
+            </div>
           )}
           <button className="cta">Angebot anfordern</button>
           <small>Wir melden uns mit einem Angebot für Ihr Dach.</small>

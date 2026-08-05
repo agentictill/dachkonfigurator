@@ -423,4 +423,26 @@ button {
   .stage__hint {
     display: none;
   }
+
+  /* Auswahl frisst auf dem kleinen Panel zu viel Platz — erst zeigen, wenn alle
+     Schritte durch sind. Vorher bleibt nur der CTA stehen. */
+  .summary {
+    padding: 14px 20px 18px;
+  }
+  .summary:not(.is-done) .summary__list {
+    display: none;
+  }
+  .summary.is-done .summary__list {
+    animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .summary.is-done .summary__row {
+    font-size: 12px;
+    padding: 2px 0;
+  }
+  .cta {
+    margin-top: 0;
+  }
+  .summary.is-done .cta {
+    margin-top: 14px;
+  }
 }
