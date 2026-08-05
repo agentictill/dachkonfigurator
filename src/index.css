@@ -64,6 +64,7 @@ button {
 
 .brand {
   position: absolute;
+  z-index: 3;
   top: 26px;
   left: 30px;
   display: flex;
@@ -111,6 +112,7 @@ button {
 
 .stage__back {
   position: absolute;
+  z-index: 3;
   top: 24px;
   right: 26px;
 }
@@ -413,12 +415,30 @@ button {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
+  /* Oben abdunkeln, damit Logo und Zurück-Button nicht im Dach hängen */
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 110px;
+    background: linear-gradient(to bottom, rgba(9, 11, 14, 0.85), rgba(9, 11, 14, 0));
+    pointer-events: none;
+    z-index: 1;
+  }
+  .stage::after {
+    height: 140px;
+  }
   .stage__caption {
     left: 20px;
     bottom: 18px;
   }
   .stage__caption h2 {
     font-size: 22px;
+  }
+  /* Im Detail-View steht dieselbe Headline direkt darunter im Panel — hier weglassen
+     und die Bühne dem Modell überlassen. */
+  .stage__caption.is-step {
+    display: none;
   }
   .stage__hint {
     display: none;

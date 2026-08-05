@@ -29,7 +29,7 @@ export default function App() {
           <span>Dachkonfigurator</span>
         </header>
 
-        <div className="stage__caption" key={view}>
+        <div className={`stage__caption ${view === 'overview' ? '' : 'is-step'}`} key={view}>
           <span className="kicker">{meta.kicker}</span>
           <h2>{meta.headline}</h2>
           <p>{meta.sub}</p>
